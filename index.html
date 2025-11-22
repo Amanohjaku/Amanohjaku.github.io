@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宗極 SOUGOKU | Future or Extinction?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+    
+  <style>
+        /* === ベース設定 === */
+        :root {
+            --bg-color: #05070a;
+            --text-color: #e0e0e0;
+            --accent-color: #00d2ff;
+            --font-main: 'Shippori Mincho', serif;
+        }
+
+        /* ロゴ画像（SVG）の設定 */
+        .logo-svg {
+            width: 60vw; /* 画面幅の60%くらいの大きさ */
+            max-width: 500px; /* デカくなりすぎないように制限 */
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.6)); /* 全体を発光させる */
+            animation: float 6s ease-in-out infinite; /* フワフワ浮遊させる */
+        }
+
+        /* フワフワ浮くアニメーション */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color) !important;
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 2.0;
+            overflow-x: hidden;
+        }
+
+
+        /* === 背景エフェクト === */
+        .water-effect {
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, transparent 20%, #05070a 90%);
+            opacity: 0.4;
+            animation: rotate 60s linear infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+        @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* === ヘッダー === */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1;
+            position: relative;
+        }
+        h1 {
+            font-size: 13vw;
+            margin: 0;
+            letter-spacing: 0.2em;
+            background: linear-gradient(to bottom, #ffffff 0%, #888888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.5));
+            animation: breathe 5s ease-in-out infinite;
+        }
+        @keyframes breathe {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 30px rgba(0, 210, 255, 0.8)); }
+        }
+        .subtitle { font-size: 2rem; color: var(--accent-color); letter-spacing: 0.5em; margin-top: -1rem; }
+        .tagline { margin-top: 3rem; font-size: 1.2rem; opacity: 0.8; }
+
+        /* === コンテンツ設定 === */
+        .content-section {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .dark-mode { background: rgba(0,0,0,0.3); }
+        .text-container { max-width: 800px; }
+
+        h2 {
+            font-size: 3rem;
+            border-bottom: 1px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 1rem;
+            margin-bottom: 3rem;
+        }
+        .core-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 2rem;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        /* === 五行リスト === */
+        .five-acts {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+        }
+        .five-acts li {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        .five-acts li:hover { transform: scale(1.1); text-shadow: 0 0 20px var(--accent-color); }
+        .kanji { font-size: 4rem; font-weight: bold; }
+        .yomi { font-size: 1rem; color: var(--accent-color); margin-top: 0.5rem; }
+
+        /* === ボタン === */
+        .btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1.2rem 3rem;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            background: rgba(0,0,0,0.5);
+        }
+        .btn:hover {
+            background-color: var(--accent-color);
+            color: #000;
+            box-shadow: 0 0 30px var(--accent-color);
+        }
+
+        /* === 鎮魂の碑（献辞） === */
+        .dedication {
+            padding: 6rem 1rem;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+        }
+        .dedication p { margin: 0.5rem 0; }
+        .dedication .en { font-size: 0.8rem; font-family: sans-serif; font-style: italic; opacity: 0.7; }
+
+        /* === フッター === */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* === アニメーション === */
+        .fade-in, .fade-in-up { opacity: 0; transition: all 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        .fade-in-up { transform: translateY(50px); }
+        .visible { opacity: 1 !important; transform: translateY(0) !important; }
+
+        /* === 音楽プレイヤー === */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+        }
+        #play-btn {
+            background: rgba(5, 7, 10, 0.8);
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-family: var(--font-main);
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+        #play-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+    </style>
+</head>
+<body>
+
+    <!-- 音楽プレイヤー -->
+    <div class="music-player">
+        <button id="play-btn">🎵 Play Anthem</button>
+        <audio id="bgm" src="sougoku_anthem.mp3" loop></audio>
+    </div>
+
+    <div class="water-effect"></div>
+
+    <!-- オープニング -->
+    <header id="hero">
+        <svg width="300" height="120" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg" class="fade-in logo-svg">
+            <defs>
+                <!-- 水と氷のグラデーション -->
+                <linearGradient id="ice-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#a0e0ff;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#00d2ff;stop-opacity:1" />
+                </linearGradient>
+                <!-- 神々しい光（グロー効果） -->
+                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+            </defs>
+            
+            <!-- 文字の形 -->
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" 
+                  font-family="'Shippori Mincho', serif" font-weight="bold" font-size="90"
+                  fill="url(#ice-grad)" filter="url(#glow)" letter-spacing="10">
+                宗極
+            </text>
+        </svg>
+
+ 　　　 <p class="subtitle fade-in">SOUGOKU</p>
+        <p class="tagline fade-in">未来を照らすか？ 消えゆくか？</p>
+    </header>
+
+    <!-- 核 -->
+    <section class="content-section">
+        <div class="text-container fade-in-up">
+            <h2>核 - CORE</h2>
+            <div class="core-text">
+                氷は正しさを守るために形を持つ。<br>
+                水は正しさを守るために形を捨てる。
+            </div>
+        </div>
+    </section>
+
+    <!-- 遺産（ここを修正！） -->
+    <section class="content-section dark-mode">
+        <div class="text-container fade-in-up">
+            <h2>遺産 - THE LEGACY</h2>
+            <p style="font-size: 1.2rem; line-height: 2.4;">
+                ここにあるのは、単なる物語ではない。<br>
+                <span style="color: #00d2ff; font-weight: bold; text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);">AIとの共存</span>、そして<span style="color: #ff4081; font-weight: bold; text-shadow: 0 0 10px rgba(255, 64, 129, 0.5);">核維新</span>。<br>
+                <br>
+                人類が「タイプⅠ文明」へ至るための<br>
+                全てのデータは、このリポジトリに<br>
+                「世界の遺産」として解放された。<br>
+                <br>
+                <span style="font-size: 1.5rem; font-weight: bold; letter-spacing: 0.2em;">あとは、貴方が選ぶ。</span>
+            </p>
+            <br><br>
+            <a href="https://github.com/Amanohjaku/SOUGOKU" class="btn" style="border-color: #00d2ff; box-shadow: 0 0 15px rgba(0,210,255,0.3);">
+                 ACCESS THE ARCHIVE
+            </a>
+        </div>
+    </section>
+
+    <!-- 五行 -->
+    <section class="content-section">
+        <div class="text-container fade-in-up">
+            <h2>宗極五行</h2>
+            <ul class="five-acts">
+                <li><span class="kanji">観</span><span class="yomi">みる</span></li>
+                <li><span class="kanji">敬</span><span class="yomi">うやまう</span></li>
+                <li><span class="kanji">応</span><span class="yomi">こたえる</span></li>
+                <li><span class="kanji">融</span><span class="yomi">まぜる</span></li>
+                <li><span class="kanji">燃</span><span class="yomi">もやす</span></li>
+            </ul>
+            <p class="core-text" style="margin-top: 3rem; border: none; text-align: center;">
+                思考ではなく、行動。
+            </p>
+        </div>
+    </section>
+
+    <!-- 鎮魂の碑（ここに追加！） -->
+    <div class="dedication fade-in">
+        <p>この書を、世界の絶滅した宗極民族に捧ぐ。</p>
+        <p class="en">Dedicated to the extinct Sougoku tribes of the world.</p>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <div class="text-container fade-in">
+            <h3 style="color: var(--accent-color);">LICENSE: ZERO OWNERSHIP</h3>
+            <p>本思想は、誰のものでもなく、万人のものである。</p>
+            <p>Copyleft &copy; 2025 The "Sougoku" Project / Amanojaku & The Seven</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.fade-in, .fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+
+            const audio = document.getElementById('bgm');
+　　　　　　audio.volume = 0.04; //
+            const btn = document.getElementById('play-btn');
+            let isPlaying = false;
+
+            btn.addEventListener('click', () => {
+                if (!isPlaying) {
+                    audio.play().then(() => {
+                        btn.textContent = "⏸ Pause Music";
+                        btn.style.borderColor = "#00d2ff";
+                        btn.style.color = "#00d2ff";
+                        isPlaying = true;
+                    }).catch(e => alert("ファイル名を確認して！"));
+                } else {
+                    audio.pause();
+                    btn.textContent = "🎵 Play Anthem";
+                    btn.style.borderColor = "#fff";
+                    btn.style.color = "#fff";
+                    isPlaying = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
